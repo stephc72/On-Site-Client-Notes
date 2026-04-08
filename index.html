@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>concept72 — Field Capture</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-primary: #236192;
+    --blue-accent: #0082BA;
+    --green-accent: #046A38;
+    --grey: #707372;
+    --grey-light: #f4f5f6;
+    --grey-mid: #e8e9ea;
+    --black: #1A1A1A;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f4;
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  .header {
+    background: var(--blue-primary);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(35,97,146,0.25);
+  }
+
+  .wordmark { font-family: 'Montserrat', sans-serif; font-size: 20px; letter-spacing: -0.3px; }
+  .wordmark .concept { color: #0082BA; font-weight: 400; }
+  .wordmark .seventy { color: #e0e0e0; font-weight: 700; }
+
+  .header-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border-left: 3px solid var(--blue-primary);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+
+  .card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--blue-primary);
+    margin-bottom: 14px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 5px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--grey-mid);
+    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--black);
+    background: var(--grey-light);
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--blue-accent);
+    background: white;
+  }
+
+  .zones-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--blue-primary);
+  }
+
+  .zone-card {
+    background: var(--white);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    overflow: hidden;
+  }
+
+  .zone-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--grey-light);
+    border-bottom: 1px solid var(--grey-mid);
+    gap: 10px;
+  }
+
+  .zone-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--blue-primary);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .zone-name-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    padding: 2px 0;
+  }
+
+  .zone-name-input:focus { outline: none; }
+  .zone-name-input::placeholder { color: var(--grey); font-weight: 400; }
+
+  .btn-remove-zone {
+    background: none;
+    border: none;
+    color: var(--grey);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 3px;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .btn-remove-zone:hover { color: #c0392b; }
+
+  .zone-body { padding: 14px 16px; }
+
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--grey-mid);
+    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: var(--black);
+    background: var(--grey-light);
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--blue-accent);
+    background: white;
+  }
+
+  textarea::placeholder { color: #aaa; font-size: 13px; }
+
+  .control-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--white);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    cursor: pointer;
+  }
+
+  .toggle-switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+  .toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: var(--grey-mid);
+    border-radius: 22px;
+    transition: 0.25s;
+  }
+
+  .toggle-slider:before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.25s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  input:checked + .toggle-slider { background: var(--green-accent); }
+  input:checked + .toggle-slider:before { transform: translateX(18px); }
+
+  .toggle-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--black);
+    letter-spacing: 0.3px;
+  }
+
+  .toggle-sub { font-size: 11px; color: var(--grey); margin-top: 1px; }
+
+  .btn-add-zone {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 2px dashed var(--blue-primary);
+    border-radius: 4px;
+    color: var(--blue-primary);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .btn-add-zone:hover { background: rgba(35,97,146,0.06); }
+
+  .btn-copy-all {
+    width: 100%;
+    padding: 16px;
+    background: var(--blue-primary);
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 8px;
+  }
+
+  .btn-copy-all:hover { background: #1a4d73; }
+  .btn-copy-all.copied { background: var(--green-accent); }
+
+  .btn-reset {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    border: 1.5px solid var(--grey-mid);
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+  }
+
+  .btn-reset:hover { border-color: var(--grey); color: var(--black); }
+
+  .success-msg {
+    display: none;
+    padding: 12px 16px;
+    background: #f0faf5;
+    border: 1px solid #a7d7b8;
+    border-radius: 4px;
+    color: var(--green-accent);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    text-align: center;
+  }
+  .success-msg.active { display: block; }
+
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 10px;
+    color: var(--grey);
+    letter-spacing: 1px;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 480px) {
+    .form-row { grid-template-columns: 1fr; }
+    .header { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="wordmark">
+      <span class="concept">concept</span><span class="seventy">72</span>
+    </div>
+    <div class="header-sub">Field Capture</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <div class="card-title">Client Information</div>
+    <div class="form-row">
+      <div>
+        <label>Client Last Name</label>
+        <input type="text" id="clientName" placeholder="Poliquin">
+      </div>
+      <div>
+        <label>Street Address</label>
+        <input type="text" id="clientAddress" placeholder="134 Rue du Château-Kirkland">
+      </div>
+    </div>
+  </div>
+
+  <div class="zones-header">
+    <div class="section-label">Work Areas / Zones</div>
+  </div>
+
+  <div id="zones-container"></div>
+
+  <button class="btn-add-zone" onclick="addZone()">+ Add Zone</button>
+
+  <label class="control-toggle" for="controlToggle">
+    <div class="toggle-switch">
+      <input type="checkbox" id="controlToggle" checked>
+      <span class="toggle-slider"></span>
+    </div>
+    <div>
+      <div class="toggle-label">Include SMRTscape Control System</div>
+      <div class="toggle-sub">Adds Scene 1–4 programming section automatically</div>
+    </div>
+  </label>
+
+  <button class="btn-copy-all" id="copyBtn" onclick="copyAll()">Copy All — Ready to Paste</button>
+  <div class="success-msg" id="successMsg">✓ Copied — Paste directly into Gmail</div>
+  <button class="btn-reset" onclick="resetAll()">Start New Estimate</button>
+
+</div>
+
+<div class="footer">
+  <span style="color:#0082BA;font-weight:400">concept</span><span style="color:#707372;font-weight:700">72</span>
+  &nbsp;·&nbsp; Field Capture Tool &nbsp;·&nbsp; Internal Use Only
+</div>
+
+<script>
+const DEFAULT_ZONES = [
+  { name: 'Frontyard Landscape Lighting', placeholder: 'e.g. Installation of 2 up bullet lights for the ivory silk lilac on the right side of the front walkway. Installation of 1 up light for the decorative flowerpot in the middle of the front yard...' },
+  { name: 'Backyard Landscape Lighting', placeholder: 'e.g. Installation of 3 well recessed up lights for the cedar hedges along the left side. Installation of 2 up bullet lights for the lilac tree to the right of the arbor...' },
+  { name: 'Pergolas + Shed Architectural Lighting', placeholder: 'e.g. Installation of 4 architectural downlights for the shed. Installation of 4 architectural downlights for the pool pergola...' },
+  { name: 'House Architectural Lighting', placeholder: 'e.g. Installation of 3 architectural downlights for the lower left side of the house. Installation of 6 architectural downlights for the back facade...' },
+];
+
+let zoneCount = 0;
+
+function addZone(name = '', placeholder = 'Describe the fixtures, locations, and quantities for this zone...') {
+  zoneCount++;
+  const id = `zone-${zoneCount}`;
+  const container = document.getElementById('zones-container');
+  const div = document.createElement('div');
+  div.className = 'zone-card';
+  div.id = id;
+  div.innerHTML = `
+    <div class="zone-header">
+      <div class="zone-number">${container.children.length + 1}</div>
+      <input class="zone-name-input" type="text" placeholder="Zone name (e.g. Backyard Landscape Lighting)" value="${name}">
+      <button class="btn-remove-zone" onclick="removeZone('${id}')" title="Remove zone">×</button>
+    </div>
+    <div class="zone-body">
+      <textarea placeholder="${placeholder}" rows="4"></textarea>
+    </div>
+  `;
+  container.appendChild(div);
+  renumberZones();
+}
+
+function removeZone(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+  renumberZones();
+}
+
+function renumberZones() {
+  const zones = document.querySelectorAll('.zone-card');
+  zones.forEach((z, i) => {
+    const num = z.querySelector('.zone-number');
+    if (num) num.textContent = i + 1;
+  });
+}
+
+function getZones() {
+  const zones = [];
+  document.querySelectorAll('.zone-card').forEach((card, i) => {
+    const name = card.querySelector('.zone-name-input').value.trim();
+    const notes = card.querySelector('textarea').value.trim();
+    zones.push({ name: name || `Zone ${i + 1}`, notes });
+  });
+  return zones;
+}
+
+async function copyAll() {
+  const clientName = document.getElementById('clientName').value.trim();
+  const clientAddress = document.getElementById('clientAddress').value.trim();
+  const zones = getZones();
+  const includeControl = document.getElementById('controlToggle').checked;
+
+  let output = '';
+
+  if (clientName || clientAddress) {
+    output += `CLIENT: ${clientName}${clientAddress ? ' — ' + clientAddress : ''}\n`;
+    output += '─'.repeat(40) + '\n\n';
+  }
+
+  zones.forEach((zone, i) => {
+    output += `ZONE ${i + 1} — ${zone.name.toUpperCase()}\n\n`;
+    output += zone.notes ? zone.notes + '\n' : '(no notes entered)\n';
+    output += '\n';
+  });
+
+  if (includeControl) {
+    output += `ZONE ${zones.length + 1} — CONTROL SYSTEM\n\n`;
+    output += `Installation and Programming of a SMRTscape Light Logic Gateway directly connected to the house Router\n`;
+    output += `Installation of ${zones.length} LPCU Control units for the ${zones.length} Transformers and Zones\n\n`;
+    zones.forEach((zone, i) => {
+      output += `Scene ${i + 1} — ${zone.name}\n`;
+    });
+  }
+
+  try {
+    await navigator.clipboard.writeText(output.trim());
+    const btn = document.getElementById('copyBtn');
+    const msg = document.getElementById('successMsg');
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    msg.classList.add('active');
+    setTimeout(() => {
+      btn.textContent = 'Copy All — Ready to Paste';
+      btn.classList.remove('copied');
+      msg.classList.remove('active');
+    }, 3000);
+  } catch (e) {
+    alert('Copy failed. Please select and copy the text manually.');
+  }
+}
+
+function resetAll() {
+  document.getElementById('clientName').value = '';
+  document.getElementById('clientAddress').value = '';
+  document.getElementById('zones-container').innerHTML = '';
+  zoneCount = 0;
+  DEFAULT_ZONES.forEach(z => addZone(z.name, z.placeholder));
+  document.getElementById('controlToggle').checked = true;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+DEFAULT_ZONES.forEach(z => addZone(z.name, z.placeholder));
+</script>
+</body>
+</html>
